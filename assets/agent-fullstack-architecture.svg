@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1470" viewBox="0 0 900 1470" role="img" aria-labelledby="title desc">
+  <title id="title">AI Agent 全栈系统架构图</title>
+  <desc id="desc">自顶向下分层：前端层 → API 层 → 编排层 → Agent 层（LangGraph 状态图）→ 公共层 → MCP 层 → 数据层</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4b4b4b"/>
+    </marker>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.6" flood-color="#3b3358" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <style>
+    .page       { fill: #fdfcf9; }
+    .doc-title  { font-size: 22px; font-weight: 700; fill: #211b45; letter-spacing: .5px; }
+    .layer      { fill: #ede7d8; stroke: #d5ccb6; stroke-width: 1.2; }
+    .layer-title{ font-size: 13px; font-weight: 600; fill: #877d68; letter-spacing: 2px; }
+    .title-bg   { fill: #ede7d8; }
+    .comp       { fill: #dcd5f2; stroke: #a99bd8; stroke-width: 1.2; filter: url(#soft); }
+    .comp-text  { font-size: 15px; font-weight: 600; fill: #241d4d; }
+    .comp-sub   { font-size: 12.5px; font-weight: 400; fill: #4a4176; }
+    .edge       { fill: none; stroke: #4b4b4b; stroke-width: 1.6; }
+    .edge-label { font-size: 12.5px; fill: #6b6350; letter-spacing: .5px; }
+  </style>
+
+  <rect class="page" x="0" y="0" width="900" height="1470"/>
+
+  <!-- 标题 -->
+  <text class="doc-title" x="450" y="52" text-anchor="middle">AI Agent 全栈系统架构</text>
+
+  <!-- ========== 第一层绘制：分层容器 ========== -->
+  <rect class="layer" x="90" y="80"   width="720" height="110" rx="12"/>
+  <rect class="layer" x="90" y="240"  width="720" height="110" rx="12"/>
+  <rect class="layer" x="90" y="400"  width="720" height="110" rx="12"/>
+  <rect class="layer" x="90" y="560"  width="720" height="140" rx="12"/>
+  <rect class="layer" x="90" y="760"  width="720" height="170" rx="12"/>
+  <rect class="layer" x="90" y="990"  width="720" height="110" rx="12"/>
+  <rect class="layer" x="90" y="1150" width="720" height="280" rx="12"/>
+
+  <!-- ========== 第二层绘制：组件盒子 ========== -->
+  <!-- 前端层 -->
+  <rect class="comp" x="310" y="120" width="280" height="50" rx="8"/>
+  <text class="comp-text" x="450" y="150" text-anchor="middle">Vue3 单页应用</text>
+
+  <!-- API 层 -->
+  <rect class="comp" x="240" y="278" width="420" height="58" rx="8"/>
+  <text class="comp-text" x="450" y="302" text-anchor="middle">FastAPI</text>
+  <text class="comp-sub" x="450" y="323" text-anchor="middle">JWT 鉴权 · SSE 流式 · 文件上传</text>
+
+  <!-- 编排层 -->
+  <rect class="comp" x="290" y="438" width="320" height="52" rx="8"/>
+  <text class="comp-text" x="450" y="469" text-anchor="middle">意图识别 → 路由到对应 Agent</text>
+
+  <!-- Agent 层 -->
+  <rect class="comp" x="112.5" y="600" width="150" height="50" rx="8"/>
+  <text class="comp-text" x="187.5" y="630" text-anchor="middle">QA Agent</text>
+  <rect class="comp" x="287.5" y="600" width="150" height="50" rx="8"/>
+  <text class="comp-text" x="362.5" y="630" text-anchor="middle">Exam Agent</text>
+  <rect class="comp" x="462.5" y="600" width="150" height="50" rx="8"/>
+  <text class="comp-text" x="537.5" y="630" text-anchor="middle">Resume Agent</text>
+  <rect class="comp" x="637.5" y="600" width="150" height="50" rx="8"/>
+  <text class="comp-text" x="712.5" y="630" text-anchor="middle">Interview Agent</text>
+
+  <!-- 公共层 -->
+  <rect class="comp" x="220" y="810" width="460" height="98" rx="8"/>
+  <text class="comp-text" x="450" y="836" text-anchor="middle">LLM Factory / BGE-Reranker / MiniLM</text>
+  <text class="comp-text" x="450" y="860" text-anchor="middle">BGE-M3 / MemorySaver</text>
+  <text class="comp-text" x="450" y="884" text-anchor="middle">三层兜底重试</text>
+
+  <!-- MCP 层 -->
+  <rect class="comp" x="180" y="1030" width="200" height="50" rx="8"/>
+  <text class="comp-text" x="280" y="1060" text-anchor="middle">知识库 MCP Server</text>
+  <rect class="comp" x="520" y="1030" width="200" height="50" rx="8"/>
+  <text class="comp-text" x="620" y="1060" text-anchor="middle">Web 搜索 MCP Server</text>
+
+  <!-- 数据层 -->
+  <rect class="comp" x="320" y="1200" width="260" height="48" rx="8"/>
+  <text class="comp-text" x="450" y="1230" text-anchor="middle">数据库服务</text>
+  <rect class="comp" x="225" y="1350" width="150" height="50" rx="8"/>
+  <text class="comp-text" x="300" y="1380" text-anchor="middle">PostgreSQL</text>
+  <rect class="comp" x="525" y="1350" width="150" height="50" rx="8"/>
+  <text class="comp-text" x="600" y="1380" text-anchor="middle">Milvus</text>
+
+  <!-- ========== 第三层绘制：连线（压在容器之上） ========== -->
+  <!-- 前端层 → API 层 -->
+  <path class="edge" d="M450 190 V238" marker-end="url(#arrow)"/>
+  <rect x="408" y="204" width="84" height="22" fill="#fdfcf9"/>
+  <text class="edge-label" x="450" y="219" text-anchor="middle">HTTP / SSE</text>
+
+  <!-- API 层 → 编排层 -->
+  <path class="edge" d="M450 350 V398" marker-end="url(#arrow)"/>
+
+  <!-- 编排层 → 各 Agent（扇出） -->
+  <path class="edge" d="M450 490 C450 548, 187.5 542, 187.5 598" marker-end="url(#arrow)"/>
+  <path class="edge" d="M450 490 C450 552, 362.5 548, 362.5 598" marker-end="url(#arrow)"/>
+  <path class="edge" d="M450 490 C450 552, 537.5 548, 537.5 598" marker-end="url(#arrow)"/>
+  <path class="edge" d="M450 490 C450 548, 712.5 542, 712.5 598" marker-end="url(#arrow)"/>
+
+  <!-- 各 Agent → 公共层（汇聚） -->
+  <path class="edge" d="M187.5 650 C187.5 712, 405 722, 405 808" marker-end="url(#arrow)"/>
+  <path class="edge" d="M362.5 650 C362.5 722, 435 726, 435 808" marker-end="url(#arrow)"/>
+  <path class="edge" d="M537.5 650 C537.5 722, 465 726, 465 808" marker-end="url(#arrow)"/>
+  <path class="edge" d="M712.5 650 C712.5 712, 495 722, 495 808" marker-end="url(#arrow)"/>
+
+  <!-- 公共层 → MCP 层 -->
+  <path class="edge" d="M410 908 C410 962, 280 966, 280 1028" marker-end="url(#arrow)"/>
+  <path class="edge" d="M490 908 C490 962, 620 966, 620 1028" marker-end="url(#arrow)"/>
+
+  <!-- MCP 层 → 数据层 -->
+  <path class="edge" d="M280 1080 C280 1116, 440 1132, 440 1198" marker-end="url(#arrow)"/>
+  <path class="edge" d="M620 1080 C620 1116, 460 1132, 460 1198" marker-end="url(#arrow)"/>
+
+  <!-- 数据库服务 → 存储 -->
+  <path class="edge" d="M450 1248 C450 1296, 300 1296, 300 1348" marker-end="url(#arrow)"/>
+  <path class="edge" d="M450 1248 C450 1296, 600 1296, 600 1348" marker-end="url(#arrow)"/>
+
+  <!-- ========== 第四层绘制：层标题（最后画，避免被连线压住） ========== -->
+  <rect class="title-bg" x="400" y="89"  width="100" height="21" rx="4"/>
+  <text class="layer-title" x="450" y="104" text-anchor="middle">前端层</text>
+
+  <rect class="title-bg" x="393" y="249" width="114" height="21" rx="4"/>
+  <text class="layer-title" x="450" y="264" text-anchor="middle">API 层</text>
+
+  <rect class="title-bg" x="400" y="409" width="100" height="21" rx="4"/>
+  <text class="layer-title" x="450" y="424" text-anchor="middle">编排层</text>
+
+  <rect class="title-bg" x="280" y="569" width="340" height="21" rx="4"/>
+  <text class="layer-title" x="450" y="584" text-anchor="middle">AGENT 层 · LANGGRAPH 状态图</text>
+
+  <rect class="title-bg" x="400" y="769" width="100" height="21" rx="4"/>
+  <text class="layer-title" x="450" y="784" text-anchor="middle">公共层</text>
+
+  <rect class="title-bg" x="396" y="999" width="108" height="21" rx="4"/>
+  <text class="layer-title" x="450" y="1014" text-anchor="middle">MCP 层</text>
+
+  <rect class="title-bg" x="400" y="1159" width="100" height="21" rx="4"/>
+  <text class="layer-title" x="450" y="1174" text-anchor="middle">数据层</text>
+</svg>
